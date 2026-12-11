@@ -1,0 +1,39 @@
+pipeline {
+  agent any
+  parameters {
+    choice(name: 'DEPLOY_MODE', choices: ['public','private'])
+    choice(name: 'CLOUD', choices: ['aws','azure','gcp','oracle'])
+    choice(name: 'AWS_COMPUTE', choices: ['ec2','lambda','k8s'])
+    string(name: 'HYPERVISORS', defaultValue: 'kvm', description: 'comma separated, e.g. kvm,virtualbox')
+  }
+  stages {
+    stage('Build image') {
+      steps { sh 'docker build -t $REGISTRY/app:$BUILD_NUMBER app/ && docker push $REGISTRY/app:$BUILD_NUMBER' }
+    }
+    stage('Approve firewall') {
+      steps { input message: 'Review firewall/rules.yaml. Proceed?' }
+    }
+    stage('Public deploy') {
+      when { expression { params.DEPLOY_MODE == 'public' } }
+      steps {
+        dir("terraform/${params.CLOUD}") {
+          sh 'terraform init && terraform apply -auto-approve -var-file=../../firewall/rules.tfvars.json'
+        }
+        sh "ansible-playbook ansible/site.yml -i terraform/${params.CLOUD}/inventory"
+      }
+    }
+    stage('Private deploy') {
+      when { expression { params.DEPLOY_MODE == 'private' } }
+      steps {
+        script {
+          def jobs = [:]
+          params.HYPERVISORS.split(',').each { h ->
+            jobs[h] = { dir("hypervisors/${h.trim()}") { sh 'vagrant up' }
+                        sh "ansible-playbook ansible/site.yml -i hypervisors/${h.trim()}/inventory" }
+          }
+          parallel jobs
+        }
+      }
+    }
+  }
+}
