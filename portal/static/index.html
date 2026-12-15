@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CloudBridge | Hybrid Cloud</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<aside class="sidebar">
+ <div class="brand"><span class="brand-icon">CB</span><div>CloudBridge<small>Hybrid Cloud Console</small></div></div>
+ <div class="nav-label">WORKSPACE</div>
+ <nav id="nav"><button data-page="overview" class="selected"><span class="nav-icon">▦</span> Overview</button><button data-page="deploy"><span class="nav-icon">↗</span> Deploy application</button><button data-page="infra"><span class="nav-icon">▤</span> Infrastructure</button><button data-page="pipelines"><span class="nav-icon">⇄</span> Deployments</button><button data-page="firewall"><span class="nav-icon">◇</span> Firewall rules</button></nav>
+ <div class="side-footer"><div class="side-status"><span class="status-dot"></span><span id="side-mode">Connecting</span></div><small>VirtualBox + Microsoft Azure</small></div>
+</aside>
+<main>
+ <header><div class="breadcrumbs"><span>Workspace</span><span class="chevron">/</span><strong id="crumb">Overview</strong></div><div class="head-actions"><button class="secondary compact" id="refresh">↻ Refresh</button><span class="avatar">AD</span></div></header>
+ <div class="content"><div id="notice" class="notice hidden" role="status"></div><div id="banner" class="banner hidden"></div><section id="page" aria-live="polite"><div class="loading">Loading workspace…</div></section></div>
+</main>
+<dialog id="modal"><div class="modal-top"><div><h2 id="modal-title"></h2><p id="modal-sub"></p></div><button class="icon-button" id="close-modal" aria-label="Close dialog">×</button></div><div id="modal-body"></div></dialog>
+<script src="/static/app.js" defer></script>
+</body></html>

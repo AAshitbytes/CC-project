@@ -1,0 +1,40 @@
+CloudBridge Simple — test results
+Two-target demo API and adapters:
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_external_duplicate (test_firewall.FirewallTests.test_external_duplicate) ... ok
+test_inactive (test_firewall.FirewallTests.test_inactive) ... ok
+test_managed_only (test_firewall.FirewallTests.test_managed_only) ... ok
+test_all_deployment_modes_two_target_setup (test_portal.API.test_all_deployment_modes_two_target_setup) ... ok
+test_csrf (test_portal.API.test_csrf) ... ok
+test_deployment (test_portal.API.test_deployment) ... ok
+test_firewall_crud (test_portal.API.test_firewall_crud) ... ok
+test_live_jenkins_flow_mocked (test_portal.API.test_live_jenkins_flow_mocked) ... ok
+test_overview (test_portal.API.test_overview) ... ok
+test_public_ufw_crud_demo (test_portal.API.test_public_ufw_crud_demo) ... ok
+test_cidr (test_portal.Validation.test_cidr) ... ok
+test_injection (test_portal.Validation.test_injection) ... ok
+test_jenkins_queue (test_portal.Validation.test_jenkins_queue) ... ok
+test_management (test_portal.Validation.test_management) ... ok
+test_modes (test_portal.Validation.test_modes) ... ok
+test_ufw_adapter_on_both_targets (test_portal.Validation.test_ufw_adapter_on_both_targets) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.078s
+
+OK
+
+Sample app:
+test_health (test_app.AppTests.test_health) ... ok
+test_http (test_app.AppTests.test_http) ... 127.0.0.1 - - [14/Dec/2026 20:03:24] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 20:03:24] "GET / HTTP/1.1" 200 -
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.508s
+
+OK
+
+PASS: JS syntax, shell syntax, Python compile, five views rendered from JavaScript fixture, demo HTTP smoke.
+NOT TESTED: browser visual/UI execution (Chromium unavailable), actual VirtualBox, same-host SSH, Azure VM, Azure NSG, UFW, Docker, real Jenkins, network integration or K3s.
+No claim of production readiness. Real lab acceptance testing is necessary.
